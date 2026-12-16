@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test osobowości zawodowej Johna Hollanda (RIASEC) – klasy 7–8</title>
+<style>
+:root {
+  --navy: #203d83;
+  --teal: #159b8c;
+  --ink: #1d2735;
+  --muted: #566273;
+  --line: #d7dee8;
+  --soft: #f3f6fa;
+  --paper: #ffffff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #edf1f6;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.48;
+}
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 48px;
+}
+header, section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 30px);
+  margin-bottom: 18px;
+  box-shadow: 0 3px 14px rgba(32, 54, 87, .05);
+}
+.kicker {
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: .78rem;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+.subtitle { margin: 8px 0 20px; color: var(--muted); }
+h2 {
+  margin: 0 0 14px;
+  color: var(--navy);
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px;
+}
+h3 { margin: 0 0 12px; color: var(--navy); font-size: 1.03rem; }
+.instruction {
+  background: #f1f4f9;
+  border-left: 4px solid var(--teal);
+  padding: 12px 14px;
+  border-radius: 4px;
+  margin-top: 12px;
+}
+.note { color: var(--muted); font-size: .9rem; margin: 9px 0 0; }
+.section-intro { margin: -4px 0 16px; color: var(--muted); }
+.group-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.question-group {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  min-width: 0;
+}
+.question-group h3 {
+  background: var(--navy);
+  color: white;
+  padding: 8px 10px;
+  margin: -10px -10px 6px;
+  border-radius: 7px 7px 0 0;
+  font-size: .92rem;
+}
+.statement {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: start;
+  border-bottom: 1px solid #e6eaf0;
+  padding: 7px 2px;
+  cursor: pointer;
+  font-size: .91rem;
+}
+.statement:last-child { border-bottom: 0; }
+.statement input {
+  appearance: none;
+  width: 21px; height: 21px;
+  margin: 1px 0 0;
+  border: 1.5px solid #8392aa;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.statement input:checked {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+.statement input:checked::after {
+  content: "✓";
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.statement:has(input:checked) { background: #f0faf8; }
+.statement:focus-within { outline: 2px solid #8ccfc6; outline-offset: 1px; }
+.q-number {
+  display: inline-block;
+  color: var(--navy);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.completion {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:8px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px; padding-top: 12px;
+  color: var(--muted); font-size: .92rem;
+}
+.progress {
+  height: 8px; width: min(300px, 100%);
+  border-radius: 20px; background: #e6ebf2; overflow:hidden;
+}
+.progress > span { display:block; height:100%; width:0; background:var(--teal); transition:width .15s ease; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.91rem; }
+th, td { border:1px solid var(--line); padding:8px 9px; text-align:center; }
+th { background:var(--navy); color:#fff; font-weight:700; }
+td:first-child, th:first-child { font-weight:700; }
+td.hit { background:#daf2ed; color:#075d53; font-weight:700; }
+.score-table { margin-top:14px; }
+.score-table td:first-child { text-align:left; }
+.score-table tr.top-score td { background:#e9f5f2; font-weight:700; }
+.results {
+  margin-top:18px; padding:16px;
+  border:1px solid #b8dcd5; border-radius:9px; background:#f6fbfa;
+}
+.results-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; }
+.results-head h3 { margin:0; }
+.code-output { color:var(--teal); font-size:1.55rem; font-weight:800; letter-spacing:.13em; }
+#topThree { margin:12px 0 0; padding-left:22px; }
+#topThree li { margin:4px 0; }
+.types-grid {
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;
+}
+.type-card { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.type-card.is-dominant { border:2px solid var(--teal); background:#f7fcfb; }
+.type-title {
+  background:#e9eef6; color:var(--navy); font-weight:700;
+  padding:10px 12px; display:flex; align-items:center; gap:9px;
+}
+.type-card.is-dominant .type-title { background:var(--navy); color:white; }
+.type-letter {
+  display:inline-grid; place-items:center; min-width:25px; height:25px;
+  border-radius:5px; color:white; background:var(--teal); font-weight:800;
+}
+.type-content { padding:12px; font-size:.91rem; }
+.type-content p { margin:0 0 10px; }
+.type-content p:last-child { margin-bottom:0; }
+.type-content strong { color:var(--navy); }
+.type-score { margin-left:auto; font-size:.82rem; font-weight:600; }
+.actions {
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;
+}
+button {
+  border:0; border-radius:7px; padding:11px 16px;
+  font:inherit; font-weight:700; cursor:pointer;
+}
+button.primary { background:var(--navy); color:white; }
+button.secondary { background:#e8edf5; color:var(--navy); }
+button:hover { filter:brightness(.96); }
+button:focus-visible { outline:3px solid #8ccfc6; outline-offset:2px; }
+.footer-note { color:var(--muted); font-size:.82rem; margin:16px 0 0; }
+@media (max-width: 900px) {
+  .group-grid, .types-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  main { width:calc(100% - 16px); margin:8px auto 24px; }
+  header, section { padding:15px; border-radius:9px; margin-bottom:10px; }
+  .group-grid, .types-grid { grid-template-columns:1fr; }
+  .statement { font-size:.94rem; padding:10px 4px; min-height:48px; gap:10px; }
+  .statement input { width:24px; height:24px; }
+  .actions button { min-height:44px; }
+  th, td { padding:7px 6px; }
+}
+@media print {
+  @page { size:A4; margin:12mm; }
+  body { background:#fff; font-size:10pt; }
+  main { width:100%; margin:0; }
+  header, section { box-shadow:none; border:0; border-radius:0; padding:8px 0; margin:0 0 12px; }
+  .actions { display:none !important; }
+  .group-grid, .types-grid { grid-template-columns:repeat(3, minmax(0,1fr)); gap:7px; }
+  .question-group { break-inside:avoid; padding:6px; }
+  .question-group h3 { margin:-6px -6px 4px; padding:5px 7px; }
+  .statement { font-size:7.5pt; padding:4px 1px; grid-template-columns:19px 1fr; gap:4px; }
+  .statement input { width:15px; height:15px; }
+  h2 { font-size:14pt; }
+  .type-content { font-size:8pt; padding:7px; }
+  .type-title { padding:6px 7px; font-size:9pt; }
+  .results { break-inside:avoid; }
+  .question-group, .type-card, tr { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">Doradztwo zawodowe • klasy 7–8 szkoły podstawowej</p>
+  <h1>Test osobowości zawodowej Johna Hollanda (RIASEC)</h1>
+  <p class="subtitle">Narzędzie do badania zainteresowań i preferencji zawodowych uczniów</p>
+  <div class="instruction">
+    <strong>Instrukcja:</strong> Przeczytaj uważnie poniższe stwierdzenia (od 1 do 90). Przy każdym stwierdzeniu, z którym się zgadzasz i które dobrze Cię opisuje, otocz kółkiem jego numer w tabeli. Nie ma tu dobrych ani złych odpowiedzi – odpowiadaj szczerze zgodnie z tym, jaki jesteś na co dzień.
+    <p class="note"><strong>W wersji HTML:</strong> zamiast otaczać numer kółkiem, zaznacz pole obok stwierdzenia.</p>
+    <p class="note"><strong>Test jest anonimowy.</strong> Nie wpisuj imienia, nazwiska ani innych danych pozwalających Cię rozpoznać. Odpowiedzi są przetwarzane wyłącznie w otwartej stronie; plik nie wysyła ich do serwera ani nie zapisuje automatycznie.</p>
+  </div>
+</header>
+
+<section id="part-one">
+  <h2>Część I. Kwestionariusz samooceny (stwierdzenia 1–90)</h2>
+  <p class="section-intro">Zaznacz wszystkie stwierdzenia, które do Ciebie pasują. Nie zaznaczaj tych, z którymi się nie zgadzasz.</p>
+  <div id="questionSections"></div>
+  <div class="completion">
+    <span id="completionText" aria-live="polite">Zaznaczono 0 z 90 stwierdzeń.</span>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </div>
+</section>
+
+<section id="part-two">
+  <h2>Część II. Klucz obliczeniowy – oblicz swój kod zawodowy (RIASEC)</h2>
+  <p><strong>Krok 1:</strong> Sprawdź w Części I, które numery pytań zaznaczyłeś. W poniższej tabeli zaznaczone numery zostaną automatycznie podświetlone. Każda pionowa kolumna może uzyskać maksymalnie 15 punktów.</p>
+  <div class="table-wrap">
+    <table id="keyTable" aria-label="Klucz obliczeniowy Hollanda">
+      <thead><tr><th>R</th><th>B</th><th>A</th><th>S</th><th>P</th><th>K</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="score-table" aria-label="Wyniki punktowe sześciu typów">
+      <thead><tr><th>Typ</th><th>Typ osobowości (litera i nazwa)</th><th>Liczba pkt</th></tr></thead>
+      <tbody id="scoreRows"></tbody>
+    </table>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="results-head">
+      <h3>Krok 2: Twój trzyliterowy kod Hollanda</h3>
+      <span class="code-output" id="hollandCode">—</span>
+    </div>
+    <p>Trzy typy osobowości zawodowej z największą liczbą punktów:</p>
+    <ol id="topThree"><li>Wypełnij kwestionariusz, aby zobaczyć wynik.</li></ol>
+    <p class="note" id="tieNote">Typy z taką samą liczbą punktów są równorzędne. Przy remisie kolejność wyświetlania jest zgodna z kolejnością liter w kluczu (R, B, A, S, P, K). Jeśli na trzecim miejscu wystąpi remis, dodatkowy równorzędny typ zostanie wskazany poniżej.</p>
+  </div>
+  <div class="instruction">
+    <strong>Legenda skrótów (6 typów Hollanda)</strong>
+    <p><strong>R</strong> – Typ realistyczny / praktyczny (działanie, technika, ruch)<br>
+    <strong>B</strong> – Typ badawczy (nauka, analiza, odkrywanie zjawisk)<br>
+    <strong>A</strong> – Typ artystyczny (twórczość, wyobraźnia, sztuka)<br>
+    <strong>S</strong> – Typ społeczny / socjalny (pomoc, współpraca, kontakt z ludźmi)<br>
+    <strong>P</strong> – Typ przedsiębiorczy (przewodzenie, inicjatywa, przekonywanie)<br>
+    <strong>K</strong> – Typ konwencjonalny (porządek, liczby, dokładność, procedury)</p>
+  </div>
+  <p class="note">Wskazówka: Przeczytaj opisy swoich trzech dominujących typów na kolejnej części testu.</p>
+</section>
+
+<section id="part-three">
+  <h2>Część III. Charakterystyka typów osobowości zawodowej według J. Hollanda</h2>
+  <div class="types-grid" id="typeDescriptions"></div>
+  <div class="actions">
+    <button class="primary" type="button" onclick="window.print()">Drukuj / Zapisz jako PDF</button>
+    <button class="secondary" type="button" id="resetButton">Wyczyść formularz</button>
+  </div>
+  <p class="footer-note">Test osobowości zawodowej Johna Hollanda (RIASEC) • Doradztwo zawodowe (klasy 7–8)</p>
+</section>
+</main>
+
+<script>
+const questions = ["Sprawność fizyczna i dbanie o kondycję są dla mnie ważne.", "Staram się dogłębnie zrozumieć, jak działają różne rzeczy.", "Muzyka, kolory i sztuka potrafią wyraźnie wpłynąć na mój nastrój.", "Relacje z innymi ludźmi wzbogacają moje życie i są dla mnie bardzo ważne.", "Wierzę w siebie i w to, że mam wpływ na to, co dzieje się wokół mnie.", "Lubię jasne zasady i konkretne instrukcje, które mówią, co mam robić.", "Zwykle potrafię sam coś złożyć, naprawić i poradzić sobie z zadaniami technicznymi.", "Potrafię długo zastanawiać się nad jakimś ciekawym zagadnieniem lub problemem.", "Doceniam ładne otoczenie; estetyka, kolory i kształty znaczą dla mnie bardzo dużo.", "Bardzo lubię przebywać w towarzystwie innych ludzi.", "Lubię zdrową rywalizację (np. w sporcie, grach lub konkursach).", "Muszę mieć najpierw porządek na biurku i plan, zanim zacznę odrabiać lekcje lub robić projekt.", "Lubię prace manualne – budowanie, składanie, majsterkowanie.", "Odkrywanie nowych pomysłów i rozwiązań sprawia mi dużą satysfakcję.", "Zawsze szukam sposobów, by wyrazić swoją kreatywność i talent artystyczny.", "Cenię możliwość dzielenia się moimi sprawami z bliskimi osobami.", "To, że jestem liderem w grupie, daje mi duże zadowolenie.", "Zawsze staram się dbać o wszystkie szczegóły w tym, co robię.", "Nie przeszkadza mi, że pobrudzę sobie ręce podczas majsterkowania czy pracy.", "Nauka jest dla mnie ciekawym sposobem rozwijania i poszerzania myślenia.", "Lubię ubierać się oryginalnie i eksperymentować z własnym stylem oraz kolorami.", "Często wyczuwam, kiedy ktoś z mojego otoczenia potrzebuje rozmowy i wsparcia.", "Lubię organizować wspólne akcje i zachęcać innych do działania.", "Stały plan dnia i sprawdzone schematy pomagają mi kończyć zadania.", "Lubię zdobywać materiały lub elementy, z których mogę coś samodzielnie stworzyć.", "Czasami mogę siedzieć godzinami nad trudną zagadką, książką lub projektem.", "Mam bogatą wyobraźnię i łatwo wymyślam obrazy, historie lub projekty.", "Czuję się dobrze, kiedy mogę komuś pomóc lub się kimś zaopiekować.", "Lubię, gdy nauczyciele lub rodzice ufają mi i powierzają samodzielne zadania.", "Cieszy mnie świadomość, że dobrze i starannie wykonałem powierzone zadanie.", "Najchętniej działam po swojemu i wykonuję praktyczne rzeczy rękami.", "Chętnie czytam książki lub artykuły na tematy, które budzą moją ciekawość.", "Lubię wymyślać i wprowadzać w życie nowe, oryginalne pomysły.", "Gdy mam spór z rówieśnikami, wolę spokojnie porozmawiać i znaleźć zgodę.", "Żeby osiągnąć sukces w życiu, trzeba stawiać sobie ambitne cele.", "Lubię sytuacje, w których mogę sam podejmować decyzje i brać za nie odpowiedzialność.", "Lubię dyskutować i bronić swojego zdania.", "Dokładnie analizuję dany problem, zanim zacznę działać.", "Lubię zmieniać swoje otoczenie (np. swój pokój), by było wyjątkowe i niepowtarzalne.", "Kiedy jest mi przykro, szukam przyjaciela, żeby z nim o tym porozmawiać.", "Kiedy wymyślam główny plan w grupie, wolę, żeby inni dopracowali szczegóły.", "Zwykle dobrze czuję się w sprawdzonym miejscu, w którym znam wszystkie zasady.", "Aktywność na świeżym powietrzu daje mi dużo nowej energii.", "Często zadaję pytanie „Dlaczego?” i dociekam, z czego coś wynika.", "Lubię, gdy to, co tworzę (np. rysunek, tekst, muzyka), wyraża moje emocje.", "Lubię szukać sposobów na to, by ludzie byli dla siebie bardziej życzliwi i pomocni.", "Udział w podejmowaniu ważnych decyzji w klasie lub grupie jest dla mnie ciekawy.", "Zwykle wolę, gdy ktoś inny przejmuje rolę lidera, a ja wykonuję swoją część zadań.", "Lubię, gdy moje otoczenie oraz przedmioty wokół są proste i praktyczne.", "Zastanawiam się nad trudnym zadaniem tak długo, aż znajdę właściwe rozwiązanie.", "Piękno przyrody potrafi mnie głęboko poruszyć i zainspirować.", "Bliskie przyjaźnie i dobre relacje z rówieśnikami są dla mnie bardzo ważne.", "Ważne jest dla mnie osiąganie sukcesów i pełnienie odpowiedzialnych funkcji.", "Cenię dobrą organizację czasu – lubię pracować systematycznie o stałych porach.", "Uważam, że jasne reguły i porządek są niezbędne, by uniknąć bałaganu.", "Książki lub filmy zmuszające do myślenia poszerzają moje horyzonty.", "Bardzo cieszę się z możliwości wyjścia na koncert, wystawę, do teatru lub kina.", "Chętnie zagaduję znajomych, których dawno nie widziałem, i pytam, co u nich słychać.", "Ciekawą rzeczą jest możliwość przekonywania innych i wpływania na decyzje grupy.", "Kiedy obiecuję, że coś zrobię, wykonuję to dokładnie i do końca.", "Uważam, że konkretna praca fizyczna jest potrzebna i daje widoczne efekty.", "Chciałbym dowiedzieć się jak najwięcej o tematach, które mnie pasjonują.", "Nie lubię kopiować innych – wolę robić rzeczy po swojemu, w oryginalny sposób.", "Chętnie pytam innych: „W czym mogę Ci pomóc?”.", "Jestem gotów podjąć wyzwanie lub ryzyko, by osiągnąć swój cel.", "Lubię mieć jasny i dokładny plan działania, kiedy coś zaczynam.", "W samochodach lub rowerach najbardziej interesuje mnie ich budowa i mechanika.", "Rozmowy z osobami, które mają dużą wiedzę, bardzo mnie inspirują.", "Kiedy wciągnie mnie jakaś twórcza pasja, potrafię zapomnieć o całym świecie.", "Przejmuję się tym, że w naszym otoczeniu jest wiele osób potrzebujących wsparcia.", "Lubię podsuwać innym swoje pomysły i przekonywać ich do wspólnego działania.", "Denerwuje mnie, gdy ktoś zmienia zasady w chwili, gdy prawie skończyłem zadanie.", "Zwykle szybko znajduję praktyczne wyjście w trudnych lub nagłych sytuacjach.", "Czytanie i oglądanie programów o odkryciach naukowych jest dla mnie fascynujące.", "Lubię brać udział w występach artystycznych, przedstawieniach lub akcjach twórczych.", "Staram się zwracać uwagę na osoby w klasie, które wydają się samotne.", "Lubię być w ciągłym działaniu i inicjować nowe przedsięwzięcia.", "Nie lubię robić rzeczy niezgodnych z ustalonym regulaminem lub zasadami.", "Regularny ruch i sport są dla mnie ważne, by być sprawnym i zdrowym.", "Zawsze ciekawiło mnie to, jak funkcjonuje przyroda i wszechświat.", "Świetnie się bawię, gdy mogę wymyślić i zrobić coś zupełnie nietypowego.", "Uważam, że ludzie w głębi serca są dobrzy i warto im pomagać.", "Jeśli coś nie uda mi się za pierwszym razem, próbuję ponownie z nową energią.", "Bardzo cenię sytuacje, w których dokładnie wiem, czego inni ode mnie oczekują.", "Lubię rozłożyć przedmiot lub urządzenie na części, żeby zobaczyć, jak działa.", "Potrafię zachować spokój, przeanalizować trudną sytuację i zaplanować kolejny krok.", "Trudno byłoby mi wyobrazić sobie życie bez sztuki, muzyki i pięknych przedmiotów.", "Znajomi często przychodzą do mnie, żeby zwierzyć się ze swoich problemów.", "Chętnie nawiązuję znajomości z osobami, które mogą pomóc mi rozwijać moje plany.", "Do szczęścia wystarczy mi niewiele – cenię prostotę i spokój."];
+const keyRows = [[1, 2, 4, 5, 3, 6], [7, 8, 9, 10, 11, 12], [13, 14, 16, 15, 17, 18], [19, 20, 22, 21, 23, 24], [25, 26, 29, 28, 27, 30], [31, 32, 34, 35, 33, 36], [37, 38, 40, 41, 39, 42], [43, 44, 45, 46, 47, 48], [49, 50, 51, 52, 53, 54], [55, 56, 59, 57, 58, 60], [61, 62, 64, 63, 65, 66], [67, 68, 69, 70, 71, 72], [73, 74, 75, 76, 77, 78], [79, 80, 81, 82, 83, 84], [85, 86, 89, 87, 88, 90]];
+const typeData = [{"letter": "R", "name": "Typ realistyczny / praktyczny", "short": "działanie, technika, ruch", "description": "Osoby o takim typie osobowości zawodowej są konkretne, praktyczne, prostolinijne i systematyczne. W pracy wykorzystują uzdolnienia manualne, lubią konstruować, budować oraz mieć do czynienia z narzędziami i maszynami. Dążą do jasnego określenia, czego się od nich oczekuje i co ma być wykonane.", "work": "produkcyjna, usługowa, techniczna, sportowa", "jobs": "elektryk, mechanik, stolarz, kierowca, murarz, hydraulik, technik laboratorium, jubiler."}, {"letter": "B", "name": "Typ badawczy", "short": "nauka, analiza, odkrywanie zjawisk", "description": "Osoby o takim typie osobowości zawodowej są analityczne, dociekliwe, precyzyjne, ciekawe zjawisk, racjonalne, niezależne oraz mają zmysł obserwacji. Lubią diagnozować, badać, obserwować, poznawać i rozumieć sedno problemu. Dobrze odnajdują się w pracy koncepcyjnej, samodzielnej, wymagającej logicznego myślenia.", "work": "poznawcza, badawcza, informacyjna", "jobs": "programista, analityk danych, matematyk, biolog, lekarz anestezjolog, ekonomista, konsultant."}, {"letter": "A", "name": "Typ artystyczny", "short": "twórczość, wyobraźnia, sztuka", "description": "Osoby o takim typie osobowości zawodowej mają zdolności i preferencje artystyczne, są innowacyjne, nieszablonowe, impulsywne, opierające się na intuicji i wrażliwe. Decyzje podejmują „na wyczucie”, preferują zadania kreatywne i wolą pracować nad nowymi ideami oraz koncepcjami niż według sztywnych schematów.", "work": "artystyczna, twórcza, projektowa", "jobs": "grafik, projektant (mody, wnętrz, mebli, terenów zielonych), pisarz, malarz, fotograf, tancerz, dyrektor kreatywny."}, {"letter": "S", "name": "Typ społeczny / socjalny", "short": "pomoc, współpraca, kontakt z ludźmi", "description": "Osoby o takim typie osobowości zawodowej są taktowne, pomocne, uprzejme, współpracujące i wyrozumiałe. Preferują zajęcia bezpośrednio związane z kontaktem z ludźmi. Lubią wyjaśniać, informować, szkolić, pomagać oraz doradzać innym w trudnych sytuacjach.", "work": "organizacyjna, wychowawcza, opiekuńcza, usługowa, sportowa", "jobs": "nauczyciel, psycholog, terapeuta, lekarz, pielęgniarka, pracownik socjalny, szkoleniowiec, kosmetyczka."}, {"letter": "P", "name": "Typ przedsiębiorczy", "short": "przewodzenie, inicjatywa, przekonywanie", "description": "Osoby o takim typie osobowości zawodowej są energiczne, optymistyczne, entuzjastyczne, otwarte na ludzi, patrzące perspektywicznie i nastawione na cel. Potrafią wyznaczać zadania, zachęcać zespół do współpracy i wywierać wpływ na innych. Lubią występować publicznie, promować, przekonywać i przewodzić.", "work": "organizacyjna, menedżerska, usługowa", "jobs": "menedżer, dziennikarz, szef marketingu, szef sprzedaży, przedstawiciel handlowy, agent ubezpieczeniowy."}, {"letter": "K", "name": "Typ konwencjonalny", "short": "porządek, liczby, dokładność, procedury", "description": "Osoby o takim typie osobowości zawodowej są metodyczne, precyzyjne, praktyczne i systematyczne. Preferują pracę z danymi liczbowymi, przestrzeganie jasnych procedur, organizowanie i porządkowanie dokumentów oraz korzystanie z programów obliczeniowych.", "work": "organizacyjna, porządkowa, biurowa, informacyjna", "jobs": "księgowy, doradca podatkowy, urzędnik, pracownik biurowy, sekretarka, kasjer, specjalista ds. administracji."}];
+const typeOrder = ["R", "B", "A", "S", "P", "K"];
+
+function renderQuestions() {
+  const host = document.getElementById("questionSections");
+  const ranges = [[1,15],[16,30],[31,45],[46,60],[61,75],[76,90]];
+  const first = document.createElement("div");
+  first.className = "group-grid";
+  ranges.forEach(([start, end]) => {
+    const group = document.createElement("div");
+    group.className = "question-group";
+    const title = document.createElement("h3");
+    title.textContent = `Stwierdzenia ${start}–${end}`;
+    group.appendChild(title);
+    for (let n = start; n <= end; n++) {
+      const label = document.createElement("label");
+      label.className = "statement";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "answer";
+      input.value = String(n);
+      input.id = `q${n}`;
+      input.setAttribute("aria-label", `Stwierdzenie ${n}: ${questions[n-1]}`);
+      input.addEventListener("change", updateResults);
+      const text = document.createElement("span");
+      text.innerHTML = `<span class="q-number">${n}.</span> ${escapeHtml(questions[n-1])}`;
+      label.append(input, text);
+      group.appendChild(label);
+    }
+    first.appendChild(group);
+  });
+  host.appendChild(first);
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+}
+
+function renderKey() {
+  const body = document.querySelector("#keyTable tbody");
+  keyRows.forEach(row => {
+    const tr = document.createElement("tr");
+    row.forEach(n => {
+      const td = document.createElement("td");
+      td.textContent = n;
+      td.dataset.question = n;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+function renderTypeDescriptions() {
+  const host = document.getElementById("typeDescriptions");
+  typeData.forEach(type => {
+    const card = document.createElement("article");
+    card.className = "type-card";
+    card.id = `type-${type.letter}`;
+    card.innerHTML = `
+      <div class="type-title">
+        <span class="type-letter">${type.letter}</span>
+        <span>${escapeHtml(type.name)}</span>
+        <span class="type-score" id="desc-score-${type.letter}"></span>
+      </div>
+      <div class="type-content">
+        <p>${escapeHtml(type.description)}</p>
+        <p><strong>Rekomendowane rodzaje prac:</strong> ${escapeHtml(type.work)}.</p>
+        <p><strong>Przykładowe zawody:</strong> ${escapeHtml(type.jobs)}</p>
+      </div>`;
+    host.appendChild(card);
+  });
+}
+
+function updateResults() {
+  const selected = new Set(
+    [...document.querySelectorAll(".answer:checked")].map(input => Number(input.value))
+  );
+  const count = selected.size;
+  document.getElementById("completionText").textContent =
+    `Zaznaczono ${count} z 90 stwierdzeń.`;
+  document.getElementById("progressBar").style.width = `${count / 90 * 100}%`;
+
+  const scores = Object.fromEntries(typeOrder.map(letter => [letter, 0]));
+  keyRows.forEach(row => row.forEach((questionNumber, columnIndex) => {
+    const letter = typeOrder[columnIndex];
+    if (selected.has(questionNumber)) scores[letter] += 1;
+  }));
+
+  document.querySelectorAll("#keyTable td").forEach(cell => {
+    cell.classList.toggle("hit", selected.has(Number(cell.dataset.question)));
+  });
+
+  const typeByLetter = Object.fromEntries(typeData.map(item => [item.letter, item]));
+  const scoreBody = document.getElementById("scoreRows");
+  scoreBody.innerHTML = "";
+  typeOrder.forEach(letter => {
+    const tr = document.createElement("tr");
+    tr.id = `score-row-${letter}`;
+    tr.innerHTML = `<td>${letter}</td><td style="text-align:left">${escapeHtml(typeByLetter[letter].name)}</td><td>${scores[letter]}</td>`;
+    scoreBody.appendChild(tr);
+  });
+
+  const sorted = [...typeOrder].sort((a,b) => scores[b] - scores[a] || typeOrder.indexOf(a) - typeOrder.indexOf(b));
+  const topThree = document.getElementById("topThree");
+  topThree.innerHTML = "";
+  const codeOutput = document.getElementById("hollandCode");
+
+  if (count === 0) {
+    codeOutput.textContent = "—";
+    topThree.innerHTML = "<li>Wypełnij kwestionariusz, aby zobaczyć wynik.</li>";
+    typeOrder.forEach(letter => {
+      document.getElementById(`type-${letter}`).classList.remove("is-dominant");
+      document.getElementById(`desc-score-${letter}`).textContent = "";
+      document.getElementById(`score-row-${letter}`).classList.remove("top-score");
+    });
+    return;
+  }
+
+  const firstThree = sorted.slice(0, 3);
+  const cutoff = scores[firstThree[2]];
+  const tiedAtThird = cutoff > 0
+    ? sorted.slice(3).filter(letter => scores[letter] === cutoff)
+    : [];
+  const highlighted = [...firstThree, ...tiedAtThird];
+  codeOutput.textContent = firstThree.join("");
+
+  firstThree.forEach(letter => {
+    const rank = 1 + sorted.filter(other => scores[other] > scores[letter]).length;
+    const li = document.createElement("li");
+    li.textContent = `${rank}. miejsce – ${letter} – ${typeByLetter[letter].name}: ${scores[letter]} pkt`;
+    topThree.appendChild(li);
+  });
+  if (tiedAtThird.length) {
+    const li = document.createElement("li");
+    li.textContent = `Remis na 3. miejscu – ${tiedAtThird.map(letter => `${letter} – ${typeByLetter[letter].name}`).join("; ")}: ${cutoff} pkt`;
+    topThree.appendChild(li);
+  }
+
+  typeOrder.forEach(letter => {
+    const dominant = highlighted.includes(letter);
+    document.getElementById(`type-${letter}`).classList.toggle("is-dominant", dominant);
+    document.getElementById(`desc-score-${letter}`).textContent = `${scores[letter]} pkt`;
+    document.getElementById(`score-row-${letter}`).classList.toggle("top-score", dominant);
+  });
+}
+
+document.getElementById("resetButton").addEventListener("click", () => {
+  const confirmed = window.confirm("Czy na pewno wyczyścić wszystkie zaznaczone odpowiedzi?");
+  if (!confirmed) return;
+  document.querySelectorAll(".answer:checked").forEach(input => { input.checked = false; });
+  updateResults();
+});
+
+renderQuestions();
+renderKey();
+renderTypeDescriptions();
+updateResults();
+</script>
+</body>
+</html>
